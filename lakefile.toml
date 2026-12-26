@@ -1,9 +1,11 @@
 name = "LinearExtensionRoots"
-version = "0.1.0"
+version = "0.2.0"
 keywords = ["math"]
-defaultTargets = ["Schubr"]
+defaultTargets = ["Schubr", "Challenge", "Solution"]
 
-allowNonModules = true # these files use plain `import`; keeps the build log short
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
 
 [[require]]
 name = "mathlib"
@@ -12,3 +14,9 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Schubr"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

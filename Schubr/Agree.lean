@@ -1,5 +1,9 @@
-import Schubr.Main
-import Schubr.Positive
+module
+
+public import Schubr.Main
+public import Schubr.Positive
+
+@[expose] public section
 
 namespace Outside
 
@@ -103,5 +107,3 @@ theorem Outside.theorem_2 : Outside.Theorem_2 := by
   refine mem_filter.2 ⟨mem_univ v, fun hn => ?_⟩
   exact hu.elim (hn u).2 (hn u).1
 
-#print axioms Outside.theorem_1
-#print axioms Outside.theorem_2

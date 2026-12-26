@@ -1,8 +1,12 @@
-import Schubr.Position
-import Schubr.Law
-import Schubr.Propagate
+module
+
+public import Schubr.Position
+public import Schubr.Law
+public import Schubr.Propagate
 
 /-! # Three marks: the pair inequality -/
+
+@[expose] public section
 
 open Finset
 

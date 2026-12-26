@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Which partial orders keep the average of matching matrices real-rooted"
+  description: >-
+    Number the vertices of a finite graph G from 1 to n. This directs every edge from the smaller to
+    the larger label and gives a skew-symmetric matrix B with entries 0, 1 and -1. For one labelling
+    det(xI + iB) has only real roots. Schubr (Conjecture 7.1, 2026) conjectured that the mean of these
+    polynomials over all labellings that extend a partial order P on the vertices has only real roots,
+    for every G and P. This project proves that the conjecture is false: for two disjoint squares and a
+    chain of four elements the mean has no real root at all. It proves the conjecture for every graph
+    when at most three elements of P are comparable to another element. This follows from a stronger
+    theorem, which is proved too. Mark three vertices, choose the order of their labels by any
+    probability law on the six orders, and then a uniform labelling with this order. For any real
+    symmetric weights on the edges, the mean of det(diag(z) + iW) is a real stable polynomial in one
+    variable for each vertex. These are Theorems 1(a) and 2 and part of Proposition 3(a) of the paper
+    https://hexagonmath.org/2612.08285. Its Theorem 1(b) is not formalized: for every partial order with
+    at least four elements, each comparable to another one, some graph has a mean with a nonreal root.
+  authors:
+    - "Zackary Loevseth"
+  responsible_maintainers:
+    - "Zackary Loevseth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C31, 06A07, 26C10]
+
+sources:
+  - title: "Which partial orders keep the average of matching matrices real-rooted"
+    authors:
+      - "Zackary Loevseth"
+    id: "https://hexagonmath.org/2612.08285"
+    type: paper
+    location: "Hexagon 2612.08285, December 2026"
+    relationship: formalizes
+    note: >-
+      The statements have the numbers of version 1. The paper is not peer reviewed. Its introduction
+      says what was known before.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Real roots of the labelling average of matching matrices"
+    authors:
+      - "Scott Schubr"
+    id: "https://doi.org/10.5281/zenodo.25635226"
+    type: paper
+    location: "Preprint, Zenodo, edition 1, 25 December 2026, Conjecture 7.1"
+    relationship: background
+    note: "Has the conjecture that is refuted here, and a proof of the case without a partial order."
+  - title: "On matching polynomials and matching matrices of graphs"
+    authors:
+      - "J. J. Mira-Albanés"
+    id: "https://arxiv.org/abs/2612.29742"
+    type: paper
+    location: "Version 1, Conjecture 6.6"
+    relationship: background
+    note: >-
+      Introduces the mean over all labellings and conjectures that it has only real roots. This is the
+      case of Theorem 1(a) in which no two elements are comparable. It was proved by several people
+      before this project; the paper names them.
+  - title: "Polynomials with the half-plane property and matroid theory"
+    authors:
+      - "Petter Brändén"
+    id: "https://doi.org/10.1016/j.aim.2007.05.011"
+    type: paper
+    location: "Adv. Math. 216 (2007), 302-320"
+    relationship: background
+    note: >-
+      Has the criterion for the stability of multiaffine polynomials by Rayleigh differences. The library
+      proves the direction that is used from Mathlib alone (Schubr.stable_or_zero); it is not one of the
+      compared statements.
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/46298"
+    relationship: independent
+    note: >-
+      Formalizes Conjecture 6.6 of Mira-Albanés, the mean over all labellings without a partial order
+      (MiraAlbanesMatching.result, 21 December 2026). It has no partial orders and no marked vertices.
+      It limits random labels as the library here does, with another proof of stability.
+  - id: "https://github.com/PerAlexandersson/RealRooted"
+    relationship: independent
+    note: >-
+      A library on real-rooted and stable polynomials. It has Brändén's criterion for multiaffine
+      polynomials in both directions and matching polynomials of graphs. It has no means over labellings
+      or linear extensions.
+
+status:
+  scope: >-
+    Formalized: the failure of Schubr's Conjecture 7.1, the root statement of Proposition 3(a), Theorem
+    1(a) and Theorem 2 of the paper. Not formalized: Theorem 1(b); the formula for the polynomial in
+    Proposition 3(a); the example on seven vertices in Proposition 3(b) and the count of all smaller
+    cases in Proposition 3(c), which are exact computations published with the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the Lean definitions, statements and proofs and the documentation, and ran Lean,
+        nanoda and lake comparator in a cloud container. It also found the extension of Theorem 2 to all
+        laws on the order of the marks, and Theorem 1(b).
+      cost:
+        wall_time: "less than one day, 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "cloud container with 4 CPU cores, no GPU"
+    - method: agent
+      models: ["GPT (OpenAI)", "Gemini (Google)"]
+      framework: "ChatGPT, Codex and Gemini"
+      tool_setup: >-
+        GPT found the example in Proposition 3(a) and the case of Theorem 2 in which the marks have a
+        fixed order. GPT and Gemini reviewed the written proofs. GPT also wrote its own Lean versions of
+        two statements from the text alone (Schubr/Agree.lean, upper part).
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper has a section on the use of AI tools that says who found and checked what. It begins: "I
+    designed the AI orchestration, including the instructions and verification steps used throughout the
+    research."
+
+fidelity:
+  divergences: >-
+    (1) The paper describes the partial order in Proposition 3(a) as a chain of four vertices and four
+    free ones; the Lean statement two_squares lists the six relations. (2) "At most three elements are
+    not free" is written as: there is a set T with at most three elements that contains every element
+    comparable to another one. (3) A labelling is a bijection from the vertices to 0, ..., n-1 instead of
+    1, ..., n. (4) Theorem 2 is split into three statements: no zero with all variables in the open upper
+    half-plane, real values at real points, and only real zeros of F(x - d_v) in x. No other difference is
+    known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic)"
+    - "GPT (OpenAI)"
+  notes: >-
+    Claude compared the Lean statements with those of the paper. GPT wrote the failure of the conjecture
+    and Theorem 1(a) in Lean from the text alone, without seeing these files, and Schubr/Agree.lean
+    proves that its two statements follow from the theorems here. Theorem 2 was compared by Claude only.
+    No person has compared the Lean code with the paper line by line.
+
+alignment:
+  namespace: "Schubr"
+  statements:
+    - source: "Abstract and introduction: Schubr's Conjecture 7.1 is false"
+      lean: "Schubr.conjecture_false"
+      module: "Solution"
+      status: "proved"
+      note: "The negation of the conjecture, for all graphs and partial orders on 0, ..., n-1."
+    - source: "Proposition 3(a), the root statement"
+      lean: "Schubr.two_squares"
+      module: "Solution"
+      status: "proved"
+      note: "The mean has no real root. The formula for the polynomial is not a compared statement."
+    - source: "Theorem 1(a)"
+      lean: "Schubr.theorem_1a"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement."
+    - source: "Theorem 2, stability"
+      lean: "Schubr.theorem_2"
+      module: "Solution"
+      status: "proved"
+      note: "No zero with all variables in the open upper half-plane."
+    - source: "Theorem 2, real coefficients"
+      lean: "Schubr.theorem_2_real"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as: the value at every real point is real."
+    - source: "Theorem 2, last sentence"
+      lean: "Schubr.theorem_2_roots"
+      module: "Solution"
+      status: "proved"
+      note: "F(x - d_v) has only real zeros in x, for all real d_v."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The script scripts/verify-comparator.sh comes from the Palomar template. No code
+  was taken from the related formalizations; they were found when the proofs here were finished.

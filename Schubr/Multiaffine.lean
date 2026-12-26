@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Real multiaffine polynomials and stability
@@ -13,6 +15,8 @@ A multiaffine polynomial on a finite set `U` of variables is given by its coeffi
 `c S` is the coefficient of `∏ v ∈ U \ S, z v`. The main result is the criterion of Brändén:
 a real multiaffine polynomial, not zero, is stable if and only if all Rayleigh differences are `≥ 0`.
 -/
+
+@[expose] public section
 
 open Finset Filter Topology
 

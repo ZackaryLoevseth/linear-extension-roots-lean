@@ -1,18 +1,19 @@
-import Schubr.Limit
-import Schubr.Defs
-import Mathlib.Order.Extension.Linear
-import Mathlib.Data.Fintype.Sort
+module
+
+public import Schubr.Limit
+public import Schubr.Defs
+public import Mathlib.Order.Extension.Linear
+public import Mathlib.Data.Fintype.Sort
 
 /-! # At most three elements that are not free: all roots are real -/
+
+@[expose] public section
 
 open Finset
 
 namespace Schubr
 
 variable {n : ℕ}
-
-/-- `v` is comparable to another element -/
-def Marked (P : PartialOrder (Fin n)) (v : Fin n) : Prop := ∃ u, P.lt u v ∨ P.lt v u
 
 /-- the edge weights of a graph -/
 noncomputable def adjW (G : SimpleGraph (Fin n)) (u v : Fin n) : ℝ := by classical exact if G.Adj u v then 1 else 0

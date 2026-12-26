@@ -1,7 +1,11 @@
-import Schubr.Multiaffine
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Schubr.Multiaffine
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 /-! # Principal minors, and the determinant of `diag z + i W` as a multiaffine polynomial -/
+
+@[expose] public section
 
 open Finset Matrix
 

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Schubr.conjecture_false",
+    "Schubr.two_squares",
+    "Schubr.theorem_1a",
+    "Schubr.theorem_2",
+    "Schubr.theorem_2_real",
+    "Schubr.theorem_2_roots"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
