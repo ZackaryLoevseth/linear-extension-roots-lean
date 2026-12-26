@@ -1,7 +1,11 @@
-import Schubr.Minor
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Schubr.Minor
+public import Mathlib.Algebra.BigOperators.Field
 
 /-! # Random positions on a grid: fixed positions for the vertices in `M`, uniform ones for the others -/
+
+@[expose] public section
 
 open Finset Matrix
 

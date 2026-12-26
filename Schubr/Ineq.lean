@@ -1,13 +1,17 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
 
 /-! # The inequality for three ordered points on `{0, ..., N-1}` -/
+
+@[expose] public section
 
 open Finset
 

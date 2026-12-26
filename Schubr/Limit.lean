@@ -1,9 +1,13 @@
-import Schubr.Stab
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Schubr.Stab
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! # From the grid to labellings -/
+
+@[expose] public section
 
 open Finset Filter Topology
 

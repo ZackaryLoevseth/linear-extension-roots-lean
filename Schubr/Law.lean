@@ -1,7 +1,11 @@
-import Schubr.Ineq
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Schubr.Ineq
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-! # The inequality for three points with any law on their six orders -/
+
+@[expose] public section
 
 open Finset
 

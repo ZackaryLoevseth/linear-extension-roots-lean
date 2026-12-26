@@ -1,5 +1,9 @@
-import Schubr.Det
-import Schubr.Count
+module
+
+public import Schubr.Det
+public import Schubr.Count
+
+@[expose] public section
 
 open Matrix Finset
 

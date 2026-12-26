@@ -1,4 +1,8 @@
-import Schubr.Defs
+module
+
+public import Schubr.Defs
+
+@[expose] public section
 
 open Matrix Finset
 

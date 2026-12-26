@@ -1,6 +1,10 @@
-import Schubr.Marks
+module
+
+public import Schubr.Marks
 
 /-! # Three marks: the averaged polynomial is stable for every grid size -/
+
+@[expose] public section
 
 open Finset Polynomial
 

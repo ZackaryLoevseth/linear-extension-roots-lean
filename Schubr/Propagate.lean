@@ -1,9 +1,13 @@
-import Schubr.Multiaffine
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Schubr.Multiaffine
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.QuadraticDiscriminant
+public import Mathlib.Order.Interval.Set.Infinite
 
 /-! # From one pair of variables to all pairs, through Cayley's hyperdeterminant -/
+
+@[expose] public section
 
 open Finset Filter Topology Polynomial
 
