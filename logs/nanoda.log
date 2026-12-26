@@ -1,0 +1,32 @@
+theorem Schubr.not_conjecture : Not Schubr.Conjecture := _
+
+theorem Schubr.at_most_three :
+  forall {n : Nat} (G : SimpleGraph (Fin n)) (P : PartialOrder (Fin n)),
+  Exists
+      (fun (T : Finset (Fin n)) =>
+      And (LE.le (Finset.card T) (OfNat.ofNat 3)) (forall (v : Fin n), Schubr.Marked P v → Membership.mem T v)) →
+  (forall (z : Complex),
+  Eq (Schubr.average G P z) (OfNat.ofNat 0) → Eq (Complex.im z) (OfNat.ofNat 0)) :=
+  _
+
+theorem Schubr.E_stable.{u_1} :
+  forall {V : Type u_1} [inst._@.Schubr.Limit.2419410687._hygCtx._hyg.3 : DecidableEq V]
+    [inst._@.Schubr.Limit.2419410687._hygCtx._hyg.6 : Fintype V] {w : V → V → Real} {n : Nat},
+  Eq (Fintype.card V) n → (forall (u v : V), Eq (w u v) (w v u)) → (forall {l : Fin (OfNat.ofNat 6) → Real},
+  (forall (i : Fin (OfNat.ofNat 6)), LE.le (OfNat.ofNat 0) (l i)) → Eq
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 6)) => l i)) (OfNat.ofNat 1) →
+  (forall {a b c : V},
+  Ne a b → Ne a c → Ne b c → (forall (U : Finset V),
+  Schubr.Stable (Schubr.E n w l a b c) U))) :=
+  _
+
+theorem Outside.theorem_2 : Outside.Theorem_2 := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 27179 declarations with no errors
+exit 0

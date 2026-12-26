@@ -1,0 +1,20 @@
+def Schubr.Conjecture : Prop :=
+∀ (n : ℕ) (G : SimpleGraph (Fin n)) (P : PartialOrder (Fin n)) (z : ℂ), Schubr.average G P z = 0 → z.im = 0
+Schubr.not_conjecture : ¬Schubr.Conjecture
+'Schubr.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schubr.no_real_zero : ∀ (x : ℝ), Schubr.average Schubr.G8 Schubr.P8 ↑x ≠ 0
+'Schubr.no_real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Schubr.at_most_three : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) (P : PartialOrder (Fin n)),
+  (∃ T, T.card ≤ 3 ∧ ∀ (v : Fin n), Schubr.Marked P v → v ∈ T) → ∀ (z : ℂ), Schubr.average G P z = 0 → z.im = 0
+'Schubr.at_most_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Schubr.E_stable : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] {w : V → V → ℝ} {n : ℕ},
+  Fintype.card V = n →
+    (∀ (u v : V), w u v = w v u) →
+      ∀ {l : Fin 6 → ℝ},
+        (∀ (i : Fin 6), 0 ≤ l i) →
+          ∑ i, l i = 1 → ∀ {a b c : V}, a ≠ b → a ≠ c → b ≠ c → ∀ (U : Finset V), Schubr.Stable (Schubr.E n w l a b c) U
+'Schubr.E_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Outside.theorem_1 : Outside.Theorem_1
+'Outside.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Outside.theorem_2 : Outside.Theorem_2
+'Outside.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]

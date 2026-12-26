@@ -1,0 +1,14 @@
+name = "LinearExtensionRoots"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Schubr"]
+
+allowNonModules = true # these files use plain `import`; keeps the build log short
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Schubr"
